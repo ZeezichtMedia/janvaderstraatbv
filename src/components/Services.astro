@@ -1,0 +1,38 @@
+---
+const services = [
+  {
+    title: "Sloopwerk",
+    desc: "Met beleid slopen is een vak apart. Wij maken ruimte voor iets nieuws, zonder de buren boos te maken."
+  },
+  {
+    title: "Opbouw",
+    desc: "Van fundering tot nok. We bouwen het zo stevig dat het de volgende eeuw ook nog staat."
+  },
+  {
+    title: "Renovatie",
+    desc: "Oud wordt nieuw, maar met karakter. Wij snappen dat u dat oude balkje wilt zien."
+  },
+  {
+    title: "Advies",
+    desc: "Voordat u begint, drinken we koffie. Een goed plan is het halve werk (en scheelt een hoop geld)."
+  }
+];
+---
+
+<section id="diensten" class="py-24 bg-white text-jan-black">
+    <div class="container mx-auto px-6">
+        <h2 class="text-5xl md:text-7xl font-black uppercase mb-16 text-center">
+            Wat ik doe<br/>
+            <span class="text-2xl text-gray-500 normal-case font-medium">(En dat doe ik goed)</span>
+        </h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {services.map(service => (
+                <div class="brick border-4 border-jan-black p-8 hover:bg-jan-yellow transition-colors group cursor-help shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] transform hover:-translate-y-1">
+                    <h3 class="text-3xl font-black uppercase mb-4">{service.title}</h3>
+                    <p class="text-xl font-medium leading-relaxed">{service.desc}</p>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>

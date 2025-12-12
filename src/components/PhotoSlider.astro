@@ -1,0 +1,51 @@
+---
+const images = [
+    "/images/WhatsApp Image 2025-12-11 at 12.50.09 (1).jpeg",
+    "/images/WhatsApp Image 2025-12-11 at 12.50.10 (1).jpeg",
+    "/images/WhatsApp Image 2025-12-11 at 12.50.11 (1).jpeg",
+    "/images/WhatsApp Image 2025-12-11 at 12.50.11 (2).jpeg",
+    "/images/WhatsApp Image 2025-12-11 at 12.50.12 (2).jpeg",
+    "/images/WhatsApp Image 2025-12-11 at 12.50.12 (3).jpeg",
+    "/images/WhatsApp Image 2025-12-11 at 12.50.12 (4).jpeg",
+    "/images/WhatsApp Image 2025-12-11 at 12.50.12 (5).jpeg",
+    "/images/WhatsApp Image 2025-12-11 at 12.50.13 (1).jpeg"
+];
+---
+
+<section class="py-12 bg-jan-yellow overflow-hidden border-y-4 border-jan-black">
+    <div class="marquee-container relative w-full overflow-hidden">
+        <!-- Inner container with double images for infinite scroll -->
+        <div class="marquee-content flex gap-6 w-max animate-marquee">
+            {images.map((img, index) => (
+                <div class="flex-shrink-0 w-64 h-48 border-4 border-jan-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] bg-white overflow-hidden transform hover:scale-105 transition-transform duration-300">
+                    <img src={img} alt={`Extra foto ${index + 1}`} class="w-full h-full object-cover" />
+                </div>
+            ))}
+            <!-- Duplicate for seamless loop -->
+            {images.map((img, index) => (
+                <div class="flex-shrink-0 w-64 h-48 border-4 border-jan-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] bg-white overflow-hidden transform hover:scale-105 transition-transform duration-300">
+                    <img src={img} alt={`Extra foto duplicate ${index + 1}`} class="w-full h-full object-cover" />
+                </div>
+            ))}
+        </div>
+    </div>
+</section>
+
+<style>
+    .animate-marquee {
+        animation: marquee 30s linear infinite;
+    }
+
+    .marquee-container:hover .animate-marquee {
+        animation-play-state: paused;
+    }
+
+    @keyframes marquee {
+        0% {
+            transform: translateX(0);
+        }
+        100% {
+            transform: translateX(-50%);
+        }
+    }
+</style>

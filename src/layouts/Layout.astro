@@ -1,0 +1,49 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="nl" class="scroll-smooth">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content="Janvaderstraatbv - U vraagt wij maken. De handige harrie voor al uw klussen." />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+        <!-- Google Fonts: Chivo for bold, blocky headers -->
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+		<title>{title}</title>
+	</head>
+	<body class="bg-gray-50 text-jan-black antialiased selection:bg-jan-yellow selection:text-jan-black relative overflow-x-hidden">
+		<slot />
+        
+        <!-- Background playful elements (optional, can be added later) -->
+        
+        <script>
+            // "Falling Bricks" Animation Observer
+            document.addEventListener('DOMContentLoaded', () => {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('dropped');
+                            observer.unobserve(entry.target); // Fall only once
+                        }
+                    });
+                }, {
+                    threshold: 0.1, // Trigger when 10% visible
+                    rootMargin: "0px 0px -50px 0px"
+                });
+
+                document.querySelectorAll('.brick').forEach(el => observer.observe(el));
+            });
+        </script>
+	</body>
+</html>

@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+
+const projects = [
+  { 
+    title: "Hogerop", 
+    cat: "Metselwerk", 
+    img: "/images/WhatsApp Image 2025-12-11 at 12.50.09.jpeg",
+    desc: "Een trap metselen. Trede voor trede naar boven. Als je hierna nog struikelt, ligt het aan je eigen voeten."
+  },
+  { 
+    title: "Stofhappen", 
+    cat: "Slijpwerk", 
+    img: "/images/WhatsApp Image 2025-12-11 at 12.50.10.jpeg",
+    desc: "Dorpels op maat slijpen. Het stuift als een malle, maar dan heb je wel een entree waar je u tegen zegt."
+  },
+  { 
+    title: "Bovenkamer", 
+    cat: "Dakwerk", 
+    img: "/images/WhatsApp Image 2025-12-11 at 12.50.11.jpeg",
+    desc: "Schroeven en isoleren. Zodat u er warmpjes bij zit terwijl ik in de wind sta. Graag gedaan."
+  },
+  { 
+    title: "Steen voor steen", 
+    cat: "Metselwerk", 
+    img: "/images/WhatsApp Image 2025-12-11 at 12.50.12.jpeg",
+    desc: "Gewoon een strak muurtje. Geen poespas. Staat er over 100 jaar waarschijnlijk nog steeds."
+  },
+  { 
+    title: "Beton Vibreren", 
+    cat: "Fundering", 
+    img: "/images/WhatsApp Image 2025-12-11 at 12.50.13.jpeg",
+    desc: "De luchtbellen uit het beton halen. Klinkt saai, is het ook. Maar wel essentieel voor de stevigheid."
+  },
+  { 
+    title: "Warme Jas", 
+    cat: "Isolatie", 
+    img: "/images/WhatsApp Image 2025-12-11 at 12.50.12 (1).jpeg",
+    desc: "De buitengevel inpakken met isolatie. Scheelt stookkosten, kan u mij weer van betalen."
+  }
+];
+---
+
+<section id="projecten" class="py-24 bg-jan-black text-white">
+    <div class="container mx-auto px-6">
+        <h2 class="text-3xl md:text-7xl font-black uppercase mb-12 md:mb-16 text-center text-jan-yellow">
+            Bewijsmateriaal<br/>
+            <span class="text-xl md:text-4xl text-white opacity-60 normal-case font-thin">(Vakwerk in beeld)</span>
+        </h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {projects.map(project => (
+                <div class="brick border-4 border-jan-black bg-white shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] flex flex-col">
+                    <div class="relative group overflow-hidden h-48 md:h-80 w-full">
+                        <img src={project.img} alt={project.title} class="w-full h-full object-cover transition-all duration-500" />
+                        
+                        <!-- Desktop Overlay -->
+                        <div class="hidden md:flex absolute inset-0 bg-jan-yellow/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex-col items-center justify-center p-6 text-center transform translate-y-4 group-hover:translate-y-0">
+                            <span class="bg-jan-black text-white px-3 py-1 font-bold uppercase text-sm mb-4 transform -rotate-2">{project.cat}</span>
+                            <h3 class="text-3xl font-black uppercase mb-2 text-jan-black">{project.title}</h3>
+                            <p class="font-bold text-lg text-jan-black">{project.desc}</p>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Text Block -->
+                    <div class="md:hidden p-6 bg-jan-yellow border-t-4 border-jan-black text-center flex-grow flex flex-col justify-center">
+                        <span class="bg-jan-black text-white px-3 py-1 font-bold uppercase text-sm mb-3 inline-block self-center transform -rotate-2">{project.cat}</span>
+                        <h3 class="text-2xl font-black uppercase mb-2 text-jan-black">{project.title}</h3>
+                        <p class="font-bold text-base text-jan-black">{project.desc}</p>
+                    </div>
+                </div>
+            ))}
+        </div>
+        
+        <div class="text-center mt-12">
+            <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                Meer weten over deze projecten? <br/>
+                <span class="text-jan-yellow">Neem gerust contact op.</span>
+            </p>
+        </div>
+    </div>
+</section>
